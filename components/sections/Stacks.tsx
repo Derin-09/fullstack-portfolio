@@ -109,7 +109,7 @@ const Stacks = () => {
 
 
             <FaLayerGroup color='#916CE7' />
-            <p className="text-sm leading-none">My Stacks</p>
+            <p className="text-sm leading-none">My Stack</p>
           </div>
           <p className='mb-7 lg:mb-7 md:mb-12'>Tech Arsenal</p>
 

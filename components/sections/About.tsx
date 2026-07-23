@@ -35,12 +35,12 @@ const content: ContentType[] = [
 
 const About = () => {
   return (
-    <div className='pt-3 md:pt-0 select-none '>
+    <div className='pt-3 md:pt-0 select-none h-full'>
       <BackgroundLayout>
 
         {/* {MY PICTURE, OTHER DETAILS, FIRST SECTION } */}
 
-        <section className='w-full p-5'>
+        <section className='w-full p-5 '>
           <section className='mb-8 lg:mb-4 flex gap-3 h-[120px]'>
             <div className=''>
               <Image src={Picture} width={120} height={120} alt='My picture' className='rounded-2xl md:w-[160px] md:h-fit w-[200px] h-full' />
@@ -68,6 +68,16 @@ const About = () => {
             </div>
           </section>
 
+
+          <section className="gap-2 px-3 py-4 rounded-xl bg-[#1A1A1A] space-y-1 mb-8 lg:mb-4 max-h-[240px] overflow-y-auto scrollbar-hide">
+            Full Stack Software Engineer with 3+ years of experience building scalable, user-centric web applications using
+            React, Next.js, TypeScript, Node.js, Express.js, NestJS, and PostgreSQL. Skilled in designing end-to-end solutions,
+            from responsive frontend interfaces to secure backend APIs, authentication systems, real-time features, and
+            database architecture. Experienced in integrating third-party services including Paystack, AI APIs, and cloud
+            storage while deploying production-ready applications using Vercel, Supabase, and modern CI/CD workflows.
+            Passionate about building products that solve real-world problems through clean architecture, scalable systems,
+            and intuitive user experiences<p></p>
+          </section>
 
           {/* {SECOND SECTION} */}
           <section className="gap-2 px-3 py-4 rounded-xl bg-[#1A1A1A] space-y-1 mb-8 lg:mb-4">
