@@ -11,21 +11,25 @@ import { FaBriefcase } from 'react-icons/fa'
 
 
 const content = [
-  {
-    text: "Inventors Community",
-    period: "01/2022 - 02/2025"
-  },
-  {
-    text: "NextGen Hackathon",
-    period: "06/2025 - 09/025"
-  },
+  // {
+  //   text: "Inventors Community",
+  //   period: "01/2022 - 02/2025"
+  // },
   // {
   //   text: "Accessivo",
   //   period: "01/2025 - 03/2025"
   // },
   {
+    text: "Virograf Inc",
+    period: "02/2023 - Present"
+  },
+  {
     text: "Dijix Global Solutions (Part-Time)",
     period: "03/2025 - 05/2026"
+  },
+  {
+    text: "NextGen Hackathon",
+    period: "06/2025 - 09/2025"
   },
   {
     text: "Astrotwig (Part-Time Contract)",
@@ -45,17 +49,17 @@ type SlidesType = {
 
 const slides: SlidesType[] = [
   {
-    title: "Inventors Community",
-    detail: "Part of a diverse network of developers collaborating on innovative projects, exchanging knowledge, and building impactful solutions together.",
+    title: "Virograf Inc",
+    detail: "Developing scalable frontend and backend features for an AI-powered startup collaboration platform.",
     content: [
-      "Developed responsive interfaces using React.js and TailwindCSS, building reusable UI systems that supported scalable feature development.",
-      "Integrated backend APIs and collaborated closely with backend teams to streamline frontend-to-database workflows.",
-      "Implemented reusable component patterns and shared UI libraries that reduced duplicated frontend effort.",
-      "Managed application state and frontend data flow using React patterns to improve maintainability and user experience.",
-      "Wrote unit tests using Jest and React Testing Library to improve UI stability and reduce regressions during feature releases."
+      "Design and develop scalable full-stack features using React, Next.js, TypeScript, Node.js, and Express.js to support founder networking and startup collaboration.",
+      "Build secure RESTful APIs, authentication systems, and PostgreSQL database architectures powering user profiles, startup listings, collaboration workflows, and AI - driven recommendations.",
+      "Develop responsive dashboards, onboarding experiences, and profile management interfaces that enhance user engagement and platform usability.",
+      "Integrate AI services and third - party APIs while optimizing application performance, scalability, and cloud deployments through modern CI/ CD practices.",
+      "Collaborate with cross - functional teams to translate product requirements into reliable, production - ready features and continuously improve backend services and overall application performance."
     ],
-    role: "Frontend Developer",
-    date: '01/2022 - 02/2025'
+    role: "Full Stack Developer",
+    date: '02/2023 - Present'
   },
   // {
   //   title: "Accessivo Internship",

@@ -24,7 +24,7 @@ const content: ContentType[] = [
   },
   {
     icon: FaCode,
-    word: "Frontend Developer"
+    word: "Full Stack Developer"
   },
   {
     icon: FaGraduationCap,
@@ -71,18 +71,19 @@ const About = () => {
 
           {/* {SECOND SECTION} */}
           <section className="gap-2 px-3 py-4 rounded-xl bg-[#1A1A1A] space-y-1 mb-8 lg:mb-4">
-            {content.map((c, index) => { 
+            {content.map((c, index) => {
               const Icon = c.icon
-              return(
-              <div
-                key={index}
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1B1B1B]"
-              >
-                
-                <Icon color='#916CE7' />
-                <p className="text-sm leading-none">{c.word}</p>
-              </div>
-            )})}
+              return (
+                <div
+                  key={index}
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1B1B1B]"
+                >
+
+                  <Icon color='#916CE7' />
+                  <p className="text-sm leading-none">{c.word}</p>
+                </div>
+              )
+            })}
           </section>
 
 

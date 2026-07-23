@@ -12,27 +12,32 @@ import Link from 'next/link'
 import { FaFolder } from 'react-icons/fa'
 
 const content = [
-  // {
-  //   title: "Nuroki",
-  //   alt: "nuroki"
-  // },
+  {
+    title: "Nuroki",
+    alt: "nuroki"
+  },
+
+  {
+    title: "KoloSquad",
+    alt: "kolosquad"
+  },
+  {
+    title: "SabiMarket AI",
+    alt: "sabimarket"
+  },
   {
     title: "MyFlix",
     alt: "myflix"
   },
-  
+
   // {
-  //   title: "KoloSquad",
-  //   alt: "kolosquad"
+  //   title: "Bloom & Root",
+  //   alt: "bloomroot"
   // },
-  {
-    title: "Bloom & Root",
-    alt: "bloomroot"
-  },
-  {
-    title: "Harmony Feeds",
-    alt: "harmony"
-  },
+  // {
+  //   title: "Harmony Feeds",
+  //   alt: "harmony"
+  // },
   // {
   //   title: "Countries",
   //   alt: "countries"
@@ -51,25 +56,40 @@ type SlidesType = {
   title: string
   content: string
   pic: StaticImageData | string
-  icon: StaticImageData | string
+  icon: StaticImageData | string | null
   link: string
 }
 
 
 const slides: SlidesType[] = [
-  // {
-  //   title: "Nuroki",
-  //   content: "Nuroki is a smart learning hub—track moods, journal growth, and explore AI-powered course insights through a sleek, personalized dashboard.",
-  //   pic: "/images/nuroki.png",
-  //   icon: "/images/icons/nuroki.ico",
-  //   link: "https://nuroki.vercel.app/"
-  // },
+  {
+    title: "Nuroki",
+    content: "Nuroki is a smart learning hub—track moods, journal growth, and explore AI-powered course insights through a sleek, personalized dashboard.",
+    pic: "/images/nuroki.png",
+    icon: "/images/icons/nuroki.ico",
+    link: "https://nuroki.vercel.app/"
+  },
+  {
+    title: "KoloSquad",
+    content: "A savings circle for friends. Create or join squads, contribute together through Paystack, unlock badges, and track progress in real time.",
+    pic: "/images/kolosquad.png",
+    icon: "/images/icons/kolosquad.ico",
+    link: "https://kolosquad.vercel.app/"
+  },
+
   {
     title: "MyFlix",
     content: "MyFlix site is a clean movie recommendation hub—discover, preview, and explore films with a sleek UI, simple navigation, and a cinematic feel without the clutter.",
     pic: "/images/myflix.png",
     icon: "/images/icons/myflix.ico",
     link: "https://myflix-movies.vercel.app/"
+  },
+  {
+    title: "SabiMarket AI",
+    content: " SabiMarket AI is a mobile-first, offline-capable, voice/Pidgin-friendly app that acts as a smart assistant for informal traders.",
+    pic: "/images/sabimarket.png",
+    icon: null,
+    link: "https://kolosquad.vercel.app/"
   },
   // {
   //   title: "Weather Dashboard",
@@ -78,27 +98,21 @@ const slides: SlidesType[] = [
   //   icon: "/images/icons/default.png",
   //   link: "https://openweather-dashboard.vercel.app/"
   // },
-  {
-    title: "Bloom & Root",
-    content: "Bloom & Root is a sleek plant-themed app where style meets growth—minimal design, natural vibes, pure focus, built for calm productivity and inspired green living",
-    pic: "/images/bloomroot.png",
-    icon: "/images/icons/bloomroot.ico",
-    link: "https://bloomroot.vercel.app/"
-  },
-  {
-    title: "Harmony Feeds",
-    content: "Harmony Feeds is a sleek animal feed site, simple and functional, with a clean, modern platform delivering curated content with balance, clarity, and flow.",
-    pic: "/images/harmony.png",
-    icon: "/images/icons/harmony.ico",
-    link: "https://harmonyfeeds.vercel.app/"
-  },
   // {
-  //   title: "KoloSquad",
-  //   content: "A savings circle for friends. Create or join squads, contribute together through Paystack, unlock badges, and track progress in real time.",
-  //   pic: "/images/kolosquad.png",
-  //   icon: "/images/icons/kolosquad.ico",
-  //   link: "https://kolosquad.vercel.app/"
+  //   title: "Bloom & Root",
+  //   content: "Bloom & Root is a sleek plant-themed app where style meets growth—minimal design, natural vibes, pure focus, built for calm productivity and inspired green living",
+  //   pic: "/images/bloomroot.png",
+  //   icon: "/images/icons/bloomroot.ico",
+  //   link: "https://bloomroot.vercel.app/"
   // },
+  // {
+  //   title: "Harmony Feeds",
+  //   content: "Harmony Feeds is a sleek animal feed site, simple and functional, with a clean, modern platform delivering curated content with balance, clarity, and flow.",
+  //   pic: "/images/harmony.png",
+  //   icon: "/images/icons/harmony.ico",
+  //   link: "https://harmonyfeeds.vercel.app/"
+  // },
+
   // {
   //   title: "Countries",
   //   content: "Countries is a sleek explorer of the world—search and filter make finding nations smooth, fast, and interactive, while the design keeps it intuitive and visually engaging for effortless discovery.",
@@ -134,8 +148,8 @@ const Projects = () => {
               alt=""
               className="object-contain"
             /> */}
-            
-              <FaFolder color='#916CE7' />
+
+            <FaFolder color='#916CE7' />
             <p className="text-sm leading-none">Projects</p>
           </div>
           <p className='mb-7 lg:mb-7 md:mb-11'>Works Gallery</p>
@@ -177,7 +191,7 @@ const Projects = () => {
                       <div className="flex justify-between items-center text-center">
                         <div className="flex gap-3 items-center text-center">
                           <Image
-                            src={item.icon}
+                            src={item.icon || "/images/icons/default.png"}
                             width={40}
                             height={40}
                             alt=""
@@ -187,9 +201,11 @@ const Projects = () => {
                             {item.title}
                           </p>
                         </div>
-                        <Link href={item.link}>
-                          <div className=" text-[#916CE7] pr-5">Live</div>
-                        </Link>
+                        {item.title !== 'SabiMarket AI' && (
+                          <Link href={item.link}>
+                            <div className=" text-[#916CE7] pr-5">Live</div>
+                          </Link>
+                        )}
                       </div>
 
                       <div className="w-full mt-3">

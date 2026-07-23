@@ -3,7 +3,7 @@ import React from 'react'
 import Image from 'next/image'
 import Stack from '@/public/images/education.png'
 import { Swiper, SwiperSlide } from "swiper/react"
-import { Pagination } from "swiper/modules"
+import { Autoplay, Pagination } from "swiper/modules"
 // import "swiper/css"
 // import "swiper/css/pagination"
 import {
@@ -11,14 +11,43 @@ import {
   SiFramer, SiGit, SiGithub, SiFigma, SiPostman,
   SiCloudinary, SiGooglechrome, SiShadcnui,
   SiNextdotjs,
-  SiTailwindcss
+  SiTailwindcss,
+  SiNodedotjs,
+  SiExpress,
+  SiNestjs,
+  SiPostgresql,
+  SiSupabase,
+  SiPrisma,
+  SiJsonwebtokens,
+  SiFastapi,
+  SiCashapp,
+  SiVercel,
+  SiRender
 } from "react-icons/si"
 import BackgroundLayout from '../ui/layout'
 import { FaLayerGroup } from 'react-icons/fa'
 
 export const techStack = [
-  { name: "HTML", icon: SiHtml5 },
-  { name: "CSS", icon: SiCss3 },
+  // { name: "HTML", icon: SiHtml5 },
+  // { name: "CSS", icon: SiCss3 },
+  // { name: "JavaScript (ES6+)", icon: SiJavascript },
+  // { name: "TypeScript", icon: SiTypescript },
+  // { name: "React", icon: SiReact },
+  // { name: "Next.js", icon: SiNextdotjs },
+  // { name: "Tailwind CSS", icon: SiTailwindcss },
+  // { name: "SCSS", icon: SiSass },
+  // { name: "Framer Motion", icon: SiFramer },
+  // { name: "shadcn/ui", icon: SiShadcnui },
+  // { name: "Git", icon: SiGit },
+  // { name: "GitHub", icon: SiGithub },
+  // { name: "Figma", icon: SiFigma },
+  // { name: "Postman", icon: SiPostman },
+  // { name: "Cloudinary", icon: SiCloudinary },
+  // { name: "Chrome API", icon: SiGooglechrome },
+
+  // Frontend
+  { name: "HTML5", icon: SiHtml5 },
+  { name: "CSS3", icon: SiCss3 },
   { name: "JavaScript (ES6+)", icon: SiJavascript },
   { name: "TypeScript", icon: SiTypescript },
   { name: "React", icon: SiReact },
@@ -27,12 +56,34 @@ export const techStack = [
   { name: "SCSS", icon: SiSass },
   { name: "Framer Motion", icon: SiFramer },
   { name: "shadcn/ui", icon: SiShadcnui },
+
+  // Backend
+  { name: "Node.js", icon: SiNodedotjs },
+  { name: "Express.js", icon: SiExpress },
+  { name: "NestJS", icon: SiNestjs },
+
+  // Database & ORM
+  { name: "PostgreSQL", icon: SiPostgresql },
+  { name: "Supabase", icon: SiSupabase },
+  { name: "Prisma", icon: SiPrisma },
+
+  // Authentication
+  { name: "JWT", icon: SiJsonwebtokens },
+
+  // APIs & Integrations
+  { name: "REST APIs", icon: SiFastapi }, // or another generic API icon
+  { name: "Postman", icon: SiPostman },
+  { name: "Cloudinary", icon: SiCloudinary },
+  { name: "Paystack", icon: SiCashapp }, // No official Simple Icons icon exists
+
+  // Dev Tools
   { name: "Git", icon: SiGit },
   { name: "GitHub", icon: SiGithub },
   { name: "Figma", icon: SiFigma },
-  { name: "Postman", icon: SiPostman },
-  { name: "Cloudinary", icon: SiCloudinary },
-  { name: "Chrome API", icon: SiGooglechrome },
+
+  // Deployment
+  { name: "Vercel", icon: SiVercel },
+  { name: "Render", icon: SiRender },
 ]
 
 
@@ -56,17 +107,22 @@ const Stacks = () => {
               className="object-contain"
             /> */}
 
-            
-              <FaLayerGroup color='#916CE7' />
+
+            <FaLayerGroup color='#916CE7' />
             <p className="text-sm leading-none">My Stacks</p>
           </div>
           <p className='mb-7 lg:mb-7 md:mb-12'>Tech Arsenal</p>
 
           <div className="w-full">
             <Swiper
-              modules={[Pagination]}
+              modules={[Pagination, Autoplay]}
               spaceBetween={20}
               pagination={{ clickable: true }}
+              autoplay={{
+                delay: 2500, // 2.5 seconds
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
               className="w-full max-w-[600px] mx-auto"
             >
               {chunkedStacks.map((group, idx) => (
